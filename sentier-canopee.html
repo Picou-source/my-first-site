@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENTIER — Walk & Think</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky:#e8f4ec; --cream:#f5f0e6; --parchment:#ede8d8;
+  --c1:#2d6a4f; --c2:#40916c; --c3:#74c69d; --c4:#b7e4c7; --c5:#d8f3dc;
+  --gold:#f4a226; --amber:#e8892a; --pale:#fde68a; --dapple:#fef3c7;
+  --rust:#c05c3a; --coral:#e07a5f; --blue:#7fb3c8; --moss:#606c38;
+  --td:#1a2e1f; --tm:#3d5a47; --tl:#6b8f71; --w:#fafaf7;
+}
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth}
+body{background:var(--sky);color:var(--td);font-family:'Lora',Georgia,serif;overflow-x:hidden;cursor:none}
+.cursor{width:10px;height:10px;border-radius:50%;background:var(--gold);position:fixed;top:0;left:0;pointer-events:none;z-index:9999;box-shadow:0 0 14px rgba(244,162,38,.7)}
+.cring{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(64,145,108,.5);position:fixed;top:0;left:0;pointer-events:none;z-index:9998}
+.dapple{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;mix-blend-mode:multiply;filter:blur(55px);animation:drift linear infinite}
+.b1{width:420px;height:300px;background:rgba(253,230,138,.55);top:3%;left:18%;animation-duration:18s}
+.b2{width:300px;height:350px;background:rgba(244,162,38,.28);top:28%;left:62%;animation-duration:22s;animation-delay:-6s}
+.b3{width:260px;height:200px;background:rgba(183,228,199,.55);top:58%;left:8%;animation-duration:16s;animation-delay:-10s}
+.b4{width:500px;height:280px;background:rgba(127,179,200,.22);top:12%;left:65%;animation-duration:28s;animation-delay:-4s}
+.b5{width:200px;height:200px;background:rgba(224,122,95,.18);top:72%;left:48%;animation-duration:20s;animation-delay:-14s}
+.b6{width:320px;height:220px;background:rgba(116,198,157,.25);top:45%;left:35%;animation-duration:24s;animation-delay:-8s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(45px,-35px) scale(1.05)}66%{transform:translate(-25px,40px) scale(.97)}100%{transform:translate(0,0) scale(1)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(232,244,236,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(116,198,157,.3)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.25em;color:var(--c1);text-decoration:none}
+.logo span{color:var(--gold)}
+.navl{display:flex;gap:2.5rem;list-style:none}
+.navl a{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);text-decoration:none;transition:color .25s}
+.navl a:hover{color:var(--c1)}
+.navcta{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--w);background:var(--c2);border:none;padding:.6rem 1.4rem;cursor:none;border-radius:2px;box-shadow:0 4px 16px rgba(64,145,108,.3);transition:background .3s}
+.navcta:hover{background:var(--c1)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 3rem 4rem;gap:4rem;position:relative;z-index:10;background:radial-gradient(ellipse at 80% 10%,rgba(253,230,138,.5),transparent 40%),radial-gradient(ellipse at 10% 70%,rgba(183,228,199,.5),transparent 45%),linear-gradient(175deg,#e8f4ec,#f5f0e6 60%,#ede8d8)}
+.eyebrow{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--c3);margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem;opacity:0;animation:up .8s .1s forwards}
+.ed{width:30px;height:2px;background:linear-gradient(to right,var(--gold),var(--c3));border-radius:2px}
+.htitle{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,6.5vw,6rem);line-height:1.05;font-weight:700;color:var(--td);margin-bottom:1.5rem;opacity:0;animation:up .9s .25s forwards}
+.acc{color:var(--c2)}
+.shim{font-style:italic;background:linear-gradient(135deg,var(--amber),var(--gold),var(--c3));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sw 4s linear infinite}
+@keyframes sw{to{background-position:200% center}}
+.hsub{font-family:'Lora',serif;font-style:italic;font-size:1.1rem;line-height:1.75;color:var(--tm);max-width:440px;margin-bottom:2.5rem;opacity:0;animation:up .9s .4s forwards}
+.hact{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:up .9s .55s forwards}
+.bsun{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);background:linear-gradient(135deg,var(--gold),var(--amber));border:none;padding:.85rem 2rem;border-radius:2px;cursor:none;box-shadow:0 6px 24px rgba(244,162,38,.4);transition:transform .2s,box-shadow .3s;text-decoration:none;display:inline-block}
+.bsun:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(244,162,38,.5)}
+.bleaf{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c1);background:transparent;border:2px solid var(--c3);padding:.85rem 2rem;border-radius:2px;cursor:none;transition:all .3s;text-decoration:none;display:inline-block}
+.bleaf:hover{background:var(--c5);border-color:var(--c2)}
+.hright{position:relative;height:500px;opacity:0;animation:up 1.1s .5s forwards}
+.hr{position:absolute;border-radius:50%;border:2px solid}
+.hr1{width:380px;height:380px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(116,198,157,.35);animation:spin 30s linear infinite}
+.hr2{width:270px;height:270px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(244,162,38,.4);animation:spin 20s linear infinite reverse}
+.hr3{width:160px;height:160px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(64,145,108,.5);background:radial-gradient(circle,rgba(183,228,199,.4),transparent);animation:pc 4s ease-in-out infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes pc{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+.badge{position:absolute;background:white;border-radius:12px;padding:.8rem 1.2rem;box-shadow:0 8px 32px rgba(45,106,79,.15);border:1px solid rgba(116,198,157,.3);font-family:'Syne',sans-serif}
+.ba{top:6%;left:5%}.bb{top:38%;right:0}.bc{bottom:8%;left:20%}
+.blbl{font-size:.55rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--tl);margin-bottom:.2rem}
+.bval{font-size:1.4rem;font-weight:800;color:var(--c1);line-height:1}
+.bval.wa{color:var(--amber)}.bval.sk{color:var(--blue)}
+.cs{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.csn{font-family:'Playfair Display',serif;font-size:3.5rem;font-style:italic;background:linear-gradient(135deg,var(--c2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.csl{font-family:'Syne',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--tl)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.strip{background:var(--c1);padding:1.2rem 0;overflow:hidden;position:relative;z-index:10}
+.sinn{display:flex;animation:mq 32s linear infinite;width:max-content}
+.si{font-family:'Lora',serif;font-style:italic;font-size:.9rem;color:var(--c4);white-space:nowrap;padding:0 2.5rem;display:flex;align-items:center;gap:2rem}
+.si::after{content:'✦';color:var(--gold);font-style:normal;font-size:.7rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:7rem 3rem;position:relative;z-index:10}
+.s2{background:linear-gradient(180deg,var(--sky),var(--cream))}
+.s3{background:var(--parchment)}
+.s4{background:radial-gradient(ellipse at 20% 50%,rgba(183,228,199,.4),transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(253,230,138,.45),transparent 45%),radial-gradient(ellipse at 60% 80%,rgba(127,179,200,.3),transparent 40%),var(--sky)}
+.s5{background:linear-gradient(180deg,var(--cream),var(--parchment))}
+.seyebrow{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--c3);margin-bottom:.8rem}
+.stitle{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--td);line-height:1.1;margin-bottom:3.5rem}
+.stitle em{font-style:italic;color:var(--c2)}
+
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.qc{border-radius:8px;padding:2.2rem;position:relative;overflow:hidden;cursor:none;transition:transform .3s,box-shadow .3s}
+.qc:hover{transform:translateY(-6px)}
+.q1{background:linear-gradient(145deg,#d8f3dc,#b7e4c7);box-shadow:0 8px 32px rgba(116,198,157,.3)}
+.q2{background:linear-gradient(145deg,#fde68a,#fef3c7);box-shadow:0 8px 32px rgba(244,162,38,.25)}
+.q3{background:linear-gradient(145deg,#f5ede0,#ede8d8);box-shadow:0 8px 32px rgba(192,92,58,.15)}
+.q4{background:linear-gradient(145deg,#c8e6f5,#e0f0f8);box-shadow:0 8px 32px rgba(127,179,200,.3)}
+.q5{background:linear-gradient(145deg,#f8e8e4,#fde0d8);box-shadow:0 8px 32px rgba(224,122,95,.2)}
+.q6{background:linear-gradient(145deg,#ddf2e8,#c9ead7);box-shadow:0 8px 32px rgba(64,145,108,.25)}
+.qc:hover{box-shadow:0 20px 50px rgba(0,0,0,.15)}
+.qnum{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.5;color:var(--td);margin-bottom:1rem;display:block}
+.qtxt{font-family:'Lora',serif;font-style:italic;font-size:1.15rem;line-height:1.65;color:var(--td);margin-bottom:1.2rem}
+.qauth{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.6;color:var(--td)}
+.qsch{position:absolute;bottom:-1rem;right:-.5rem;font-family:'Playfair Display',serif;font-style:italic;font-size:6rem;font-weight:700;opacity:.07;color:var(--td);line-height:1;pointer-events:none}
+
+.tlay{display:grid;grid-template-columns:1fr 360px;gap:4rem;align-items:start}
+.tlist{display:flex;flex-direction:column;gap:4px}
+.ti{display:grid;grid-template-columns:48px 1fr auto;gap:1.5rem;align-items:center;padding:1.5rem 1.8rem;background:rgba(255,255,255,.65);border:1px solid rgba(116,198,157,.2);border-radius:4px;cursor:none;transition:background .3s,border-color .3s,transform .25s,box-shadow .25s}
+.ti:hover{background:white;border-color:var(--c3);transform:translateX(8px);box-shadow:0 4px 24px rgba(64,145,108,.15)}
+.tnum{font-family:'Playfair Display',serif;font-style:italic;font-size:1.6rem;color:var(--c3);line-height:1}
+.tname{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--td);margin-bottom:.25rem}
+.tsub2{font-family:'Lora',serif;font-style:italic;font-size:.8rem;color:var(--tl)}
+.tmeta{display:flex;flex-direction:column;gap:.4rem;align-items:flex-end}
+.tag{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.25rem .75rem;border-radius:20px}
+.ts{background:var(--c5);color:var(--c1)}.tz{background:var(--dapple);color:var(--moss)}.te{background:#fde0d8;color:var(--rust)}.tt{background:#c8e6f5;color:#2c6e8a}
+.tdist{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:600;color:var(--tl)}
+.tsb{display:flex;flex-direction:column;gap:1.5rem}
+.scard{background:linear-gradient(155deg,var(--c2),var(--c1));border-radius:10px;padding:2.5rem;color:white;position:relative;overflow:hidden;box-shadow:0 16px 48px rgba(45,106,79,.35)}
+.scard::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(183,228,199,.15)}
+.slbl{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--c4);margin-bottom:1.5rem}
+.sqt{font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;line-height:1.55;color:white;margin-bottom:1.2rem}
+.sau{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.15em;color:var(--c4)}
+.wcard{background:white;border-radius:10px;padding:2rem;border:1px solid rgba(116,198,157,.2);box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.wlbl{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--tl);margin-bottom:1.2rem}
+.wrow{display:flex;justify-content:space-between}
+.wi{text-align:center}
+.wico{font-size:1.5rem;display:block;margin-bottom:.3rem}
+.wv{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:var(--td);display:block}
+.ws{font-family:'Lora',serif;font-size:.65rem;color:var(--tl);font-style:italic;display:block}
+
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:4rem}
+.mc{border-radius:10px;padding:2rem 1.5rem;cursor:none;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;gap:1rem}
+.mc:hover{transform:translateY(-8px);box-shadow:0 22px 52px rgba(0,0,0,.18)}
+.m1{background:linear-gradient(165deg,#d8f3dc,#95d5b2);box-shadow:0 8px 28px rgba(116,198,157,.35)}
+.m2{background:linear-gradient(165deg,#fde68a,#f4a226);box-shadow:0 8px 28px rgba(244,162,38,.35)}
+.m3{background:linear-gradient(165deg,#c8e6f5,#7fb3c8);box-shadow:0 8px 28px rgba(127,179,200,.35)}
+.m4{background:linear-gradient(165deg,#f8d8d0,#e07a5f);box-shadow:0 8px 28px rgba(224,122,95,.35)}
+.m5{background:linear-gradient(165deg,#c5e8d5,#40916c);box-shadow:0 8px 28px rgba(64,145,108,.35)}
+.mico{font-size:2.2rem}
+.mttl{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--td);line-height:1.2}
+.m4 .mttl,.m5 .mttl{color:white}
+.mdsc{font-family:'Lora',serif;font-style:italic;font-size:.85rem;line-height:1.6;opacity:.8;color:var(--td)}
+.m4 .mdsc,.m5 .mdsc{color:rgba(255,255,255,.85)}
+.mcta{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-top:auto;display:flex;align-items:center;gap:.4rem;transition:gap .2s;color:var(--c1)}
+.m2 .mcta{color:var(--moss)}.m4 .mcta,.m5 .mcta{color:white}
+.mc:hover .mcta{gap:.7rem}
+
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-top:4rem;align-items:start}
+.tmain{grid-column:span 2;background:white;border-radius:10px;padding:3.5rem;border:1px solid rgba(116,198,157,.2);box-shadow:0 8px 40px rgba(0,0,0,.07);position:relative;overflow:hidden}
+.tmain::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--c3),var(--gold),var(--blue),var(--coral))}
+.tdate{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--c3);margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem}
+.tdate::before{content:'';width:24px;height:2px;background:var(--gold)}
+.tq{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:400;line-height:1.35;color:var(--td);margin-bottom:1.5rem}
+.tq em{font-style:italic;color:var(--c2)}
+.tsrc{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--tl);border-left:3px solid var(--gold);padding-left:1rem;line-height:1.8}
+.tasi{display:flex;flex-direction:column;gap:1.5rem}
+.sc{background:white;border-radius:10px;padding:1.8rem;border:1px solid rgba(116,198,157,.2);box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.sc.wa{background:linear-gradient(145deg,#fde68a,#fef3c7);border-color:rgba(244,162,38,.3)}
+.sc.gr{background:linear-gradient(145deg,#d8f3dc,#b7e4c7);border-color:rgba(116,198,157,.3)}
+.sct{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--tl);margin-bottom:.5rem}
+.sc.wa .sct{color:var(--moss)}.sc.gr .sct{color:var(--c1)}
+.scn{font-family:'Playfair Display',serif;font-size:2.5rem;font-style:italic;color:var(--td);line-height:1}
+.sc.wa .scn{color:var(--amber)}.sc.gr .scn{color:var(--c1)}
+.scf{font-family:'Lora',serif;font-style:italic;font-size:.8rem;color:var(--tl);margin-top:.5rem}
+.ebars{display:flex;align-items:flex-end;gap:3px;height:50px;margin-top:1rem;margin-bottom:.5rem}
+.eb{flex:1;border-radius:2px 2px 0 0}
+.efoot{display:flex;justify-content:space-between;font-family:'Syne',sans-serif;font-size:.55rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c1)}
+
+footer{background:var(--c1);padding:3rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:10}
+.flo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.25em;color:var(--c5)}
+.flo span{color:var(--gold)}
+.fta{font-family:'Lora',serif;font-style:italic;color:var(--c4);font-size:.95rem}
+.fco{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--c2)}
+
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:6rem}
+  .hright{display:none}
+  .qgrid{grid-template-columns:1fr 1fr}
+  .tlay{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:repeat(2,1fr)}
+  .tgrid{grid-template-columns:1fr}
+  .tmain{grid-column:span 1}
+  nav{padding:1rem 1.5rem}
+  .navl{display:none}
+  section{padding:5rem 1.5rem}
+}
+@media(max-width:600px){.qgrid{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cring" id="cr"></div>
+<div class="dapple">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="blob b4"></div><div class="blob b5"></div><div class="blob b6"></div>
+</div>
+
+<nav>
+  <a class="logo" href="#">SENTIER<span>.</span></a>
+  <ul class="navl">
+    <li><a href="#trails">Trails</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#modes">Modes</a></li>
+    <li><a href="#today">Today</a></li>
+  </ul>
+  <button class="navcta">Begin Walk</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="eyebrow"><div class="ed"></div>Walk · Think · Become</div>
+    <h1 class="htitle">Hike the<br><span class="acc">examined</span><br><span class="shim">life.</span></h1>
+    <p class="hsub">Every trail is a question. Every summit, an answer. Philosophy in motion — for those who think best with dirt under their boots and open sky above.</p>
+    <div class="hact">
+      <a href="#trails" class="bsun">Find Your Trail</a>
+      <a href="#philosophy" class="bleaf">Read Philosophy</a>
+    </div>
+  </div>
+  <div class="hright">
+    <div class="hr hr1"></div><div class="hr hr2"></div><div class="hr hr3"></div>
+    <div class="cs"><div class="csn">2847</div><div class="csl">Metres of thought</div></div>
+    <div class="badge ba"><div class="blbl">Active Trails</div><div class="bval">142</div></div>
+    <div class="badge bb"><div class="blbl">Summit Temp</div><div class="bval wa">18°C</div></div>
+    <div class="badge bc"><div class="blbl">Sky Today</div><div class="bval sk">☀ Clear</div></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="sinn">
+    <div class="si">Peripatetic Philosophy</div><div class="si">Stoic Endurance</div><div class="si">Zen Presence</div><div class="si">Taoist Flow</div><div class="si">Existential Drift</div><div class="si">Socratic Dialogue</div><div class="si">Romantic Wandering</div>
+    <div class="si">Peripatetic Philosophy</div><div class="si">Stoic Endurance</div><div class="si">Zen Presence</div><div class="si">Taoist Flow</div><div class="si">Existential Drift</div><div class="si">Socratic Dialogue</div><div class="si">Romantic Wandering</div>
+  </div>
+</div>
+
+<!-- QUOTES -->
+<section class="s2" id="philosophy">
+  <div class="seyebrow">Trail Philosophy</div>
+  <h2 class="stitle">Words for the <em>path</em></h2>
+  <div class="qgrid">
+    <div class="qc q1"><span class="qnum">01 — Stoic</span><p class="qtxt">"It is not the mountain we conquer, but ourselves."</p><span class="qauth">— Edmund Hillary</span><div class="qsch">σ</div></div>
+    <div class="qc q2"><span class="qnum">02 — Taoist</span><p class="qtxt">"A journey of a thousand miles begins with a single step."</p><span class="qauth">— Laozi</span><div class="qsch">道</div></div>
+    <div class="qc q3"><span class="qnum">03 — Romantic</span><p class="qtxt">"In every walk with nature, one receives far more than he seeks."</p><span class="qauth">— John Muir</span><div class="qsch">∞</div></div>
+    <div class="qc q4"><span class="qnum">04 — Zen</span><p class="qtxt">"Before enlightenment, chop wood, carry water. After, chop wood, carry water."</p><span class="qauth">— Zen Proverb</span><div class="qsch">禅</div></div>
+    <div class="qc q5"><span class="qnum">05 — Existential</span><p class="qtxt">"Not all those who wander are lost. Some are merely finding the question."</p><span class="qauth">— After Tolkien</span><div class="qsch">?</div></div>
+    <div class="qc q6"><span class="qnum">06 — Stoic</span><p class="qtxt">"The obstacle on the path becomes the path. Never forget this."</p><span class="qauth">— Marcus Aurelius</span><div class="qsch">φ</div></div>
+  </div>
+</section>
+
+<!-- TRAILS -->
+<section class="s3" id="trails">
+  <div class="seyebrow">Curated Routes</div>
+  <h2 class="stitle">Choose your <em>thinking trail</em></h2>
+  <div class="tlay">
+    <div class="tlist">
+      <div class="ti"><div class="tnum">01</div><div><div class="tname">Chemin du Vide</div><div class="tsub2">The path of emptiness · Pyrénées, FR</div></div><div class="tmeta"><span class="tag tz">Zen</span><span class="tdist">18 km · 2 847m</span></div></div>
+      <div class="ti"><div class="tnum">02</div><div><div class="tname">Via del Pensiero</div><div class="tsub2">The thinking way · Dolomites, IT</div></div><div class="tmeta"><span class="tag ts">Stoic</span><span class="tdist">24 km · 3 120m</span></div></div>
+      <div class="ti"><div class="tnum">03</div><div><div class="tname">The Philosopher's Loop</div><div class="tsub2">After Heidegger · Black Forest, DE</div></div><div class="tmeta"><span class="tag te">Existential</span><span class="tdist">7 km · 840m</span></div></div>
+      <div class="ti"><div class="tnum">04</div><div><div class="tname">Sentier de la Lumière</div><div class="tsub2">The path of light · Vercors, FR</div></div><div class="tmeta"><span class="tag ts">Stoic</span><span class="tdist">12 km · 1 950m</span></div></div>
+      <div class="ti"><div class="tnum">05</div><div><div class="tname">The Wabi-Sabi Walk</div><div class="tsub2">Imperfection trail · Japanese Alps, JP</div></div><div class="tmeta"><span class="tag tz">Zen</span><span class="tdist">15 km · 2 290m</span></div></div>
+      <div class="ti"><div class="tnum">06</div><div><div class="tname">Caminho da Floresta</div><div class="tsub2">River of thought · Serra da Cangalha, BR</div></div><div class="tmeta"><span class="tag tt">Tao</span><span class="tdist">21 km · 1 400m</span></div></div>
+    </div>
+    <div class="tsb">
+      <div class="scard"><p class="slbl">Trail Quote of the Day</p><p class="sqt">"The clearest way into the Universe is through a forest wilderness."</p><p class="sau">— John Muir, 1891</p></div>
+      <div class="wcard">
+        <p class="wlbl">Conditions Today</p>
+        <div class="wrow">
+          <div class="wi"><span class="wico">☀️</span><span class="wv">18°C</span><span class="ws">Summit</span></div>
+          <div class="wi"><span class="wico">💨</span><span class="wv">12 km/h</span><span class="ws">Wind</span></div>
+          <div class="wi"><span class="wico">🌿</span><span class="wv">72%</span><span class="ws">Humid</span></div>
+          <div class="wi"><span class="wico">👁</span><span class="wv">Clear</span><span class="ws">Visibility</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODES -->
+<section class="s4" id="modes">
+  <div class="seyebrow">Walking Modes</div>
+  <h2 class="stitle" style="margin-bottom:0">How do you want to <em>think?</em></h2>
+  <div class="mgrid">
+    <div class="mc m1"><div class="mico">🌿</div><div class="mttl">Deep Solitude</div><div class="mdsc">Walk without destination. Like Aristotle, Nietzsche, Rousseau — the thinking body in motion.</div><div class="mcta">Enter →</div></div>
+    <div class="mc m2"><div class="mico">🔥</div><div class="mttl">Stoic Trial</div><div class="mdsc">Choose the hard path. Meditate on adversity. Let difficulty forge your character.</div><div class="mcta">Enter →</div></div>
+    <div class="mc m3"><div class="mico">🌊</div><div class="mttl">Zen Presence</div><div class="mdsc">No past, no future. Only this breath, this step, this leaf catching morning light.</div><div class="mcta">Enter →</div></div>
+    <div class="mc m4"><div class="mico">💬</div><div class="mttl">Socratic Dialogue</div><div class="mdsc">Walk with a question. Ask it of every stone, stream and shadow. Return with clarity.</div><div class="mcta">Enter →</div></div>
+    <div class="mc m5"><div class="mico">🌌</div><div class="mttl">Existential Drift</div><div class="mdsc">Wander. Get beautifully lost. The wrong path is often the most honest one.</div><div class="mcta">Enter →</div></div>
+  </div>
+</section>
+
+<!-- TODAY -->
+<section class="s5" id="today">
+  <div class="seyebrow">Daily Practice</div>
+  <h2 class="stitle">Today's <em>thought &amp; trail</em></h2>
+  <div class="tgrid">
+    <div class="tmain">
+      <p class="tdate">March 3, 2026 · Day 62 of 365</p>
+      <h3 class="tq">"The mind, like a healthy body, <em>requires difficulty to grow stronger.</em> Always seek the harder path."</h3>
+      <div class="tsrc">After Seneca · Letters to Lucilius, XLVII<br>Recommended: Via del Pensiero — 24 km · Dolomites, Italy</div>
+    </div>
+    <div class="tasi">
+      <div class="sc wa">
+        <div class="sct">Today's Gain</div>
+        <div class="scn">847m</div>
+        <div class="ebars" id="eb"></div>
+        <div class="efoot"><span>Start</span><span>Summit</span></div>
+      </div>
+      <div class="sc gr">
+        <div class="sct">Steps to Clarity</div>
+        <div class="scn">14.2</div>
+        <div class="scf">kilometres · 4h 20min · 5 questions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flo">SENTIER<span>.</span></div>
+  <div class="fta">Walk far. Think deep. Live examined.</div>
+  <div class="fco">© 2026 · All paths lead inward</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx-5}px,${my-5}px)`});
+(function t(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.transform=`translate(${rx-16}px,${ry-16}px)`;requestAnimationFrame(t)})();
+const d=[8,14,22,30,42,52,60,68,76,84,92,100,96,86,72,56,40,26,14,6];
+const cs=['#74c69d','#52b788','#40916c','#52b788','#74c69d','#95d5b2','#f4a226','#fde68a'];
+const w=document.getElementById('eb');
+d.forEach((h,i)=>{const b=document.createElement('div');b.className='eb';b.style.cssText=`height:${h}%;background:linear-gradient(to top,${cs[i%cs.length]},${cs[(i+2)%cs.length]});opacity:${.5+h/200}`;w.appendChild(b)});
+</script>
+</body>
+</html>
